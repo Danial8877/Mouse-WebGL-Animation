@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Style</title>
+    <style>
+      body{
+        background: black;
+      }
+    </style>
+  </head>
+  <body>
+    <canvas style="position: absolute; width: 100%; z-index: 1; height: 100%; top: 0; left: 0;" id="pretty-bg"></canvas>
+    <script>
+      if (navigator.userAgentData.platform.includes("Windows")) {
+        "use strict";const canvas=document.getElementById("pretty-bg");if(canvas){let z=function(){this.id=-1,this.x=0,this.y=0,this.dx=0,this.dy=0,this.down=!1,this.moved=!1,this.color=[30,0,300]},J=function(r){const i={alpha:!0,depth:!1,stencil:!1,antialias:!1,preserveDrawingBuffer:!1};let t=r.getContext("webgl2",i);const o=!!t;o||(t=r.getContext("webgl",i)||r.getContext("experimental-webgl",i));let n,a;o?(t.getExtension("EXT_color_buffer_float"),a=t.getExtension("OES_texture_float_linear")):(n=t.getExtension("OES_texture_half_float"),a=t.getExtension("OES_texture_half_float_linear")),t.clearColor(0,0,0,1);const u=o?t.HALF_FLOAT:n.HALF_FLOAT_OES;let s,v,D;return o?(s=A(t,t.RGBA16F,t.RGBA,u),v=A(t,t.RG16F,t.RG,u),D=A(t,t.R16F,t.RED,u)):(s=A(t,t.RGBA,t.RGBA,u),v=A(t,t.RGBA,t.RGBA,u),D=A(t,t.RGBA,t.RGBA,u)),{gl:t,ext:{formatRGBA:s,formatRG:v,formatR:D,halfFloatTexType:u,supportLinearFiltering:a}}},A=function(r,i,t,o){if(!Q(r,i,t,o))switch(i){case r.R16F:return A(r,r.RG16F,r.RG,o);case r.RG16F:return A(r,r.RGBA16F,r.RGBA,o);default:return null}return{internalFormat:i,format:t}},Q=function(r,i,t,o){let n=r.createTexture();r.bindTexture(r.TEXTURE_2D,n),r.texParameteri(r.TEXTURE_2D,r.TEXTURE_MIN_FILTER,r.NEAREST),r.texParameteri(r.TEXTURE_2D,r.TEXTURE_MAG_FILTER,r.NEAREST),r.texParameteri(r.TEXTURE_2D,r.TEXTURE_WRAP_S,r.CLAMP_TO_EDGE),r.texParameteri(r.TEXTURE_2D,r.TEXTURE_WRAP_T,r.CLAMP_TO_EDGE),r.texImage2D(r.TEXTURE_2D,0,i,4,4,0,t,o,null);let a=r.createFramebuffer();return r.bindFramebuffer(r.FRAMEBUFFER,a),r.framebufferTexture2D(r.FRAMEBUFFER,r.COLOR_ATTACHMENT0,r.TEXTURE_2D,n,0),r.checkFramebufferStatus(r.FRAMEBUFFER)==r.FRAMEBUFFER_COMPLETE},Re=function(r){return Math.min(Math.max(r,0),1)},Z=function(){return/Mobi|Android/i.test(navigator.userAgent)},m=function(r,i){const t=e.createShader(r);if(e.shaderSource(t,i),e.compileShader(t),!e.getShaderParameter(t,e.COMPILE_STATUS))throw e.getShaderInfoLog(t);return t},k=function(){let r=K(f.SIM_RESOLUTION),i=K(f.DYE_RESOLUTION);d=r.width,g=r.height,_=i.width,b=i.height;const t=E.halfFloatTexType,o=E.formatRGBA,n=E.formatRG,a=E.formatR;S=X(2,_,b,o.internalFormat,o.format,t,E.supportLinearFiltering?e.LINEAR:e.NEAREST),l=X(0,d,g,n.internalFormat,n.format,t,E.supportLinearFiltering?e.LINEAR:e.NEAREST),C=I(4,d,g,a.internalFormat,a.format,t,e.NEAREST),B=I(5,d,g,a.internalFormat,a.format,t,e.NEAREST),x=X(6,d,g,a.internalFormat,a.format,t,e.NEAREST)},K=function(r){let i=e.drawingBufferWidth/e.drawingBufferHeight;i<1&&(i=1/i);let t=Math.round(r*i),o=Math.round(r);return e.drawingBufferWidth>e.drawingBufferHeight?{width:t,height:o}:{width:o,height:t}},I=function(r,i,t,o,n,a,u){e.activeTexture(e.TEXTURE0+r);let s=e.createTexture();e.bindTexture(e.TEXTURE_2D,s),e.texParameteri(e.TEXTURE_2D,e.TEXTURE_MIN_FILTER,u),e.texParameteri(e.TEXTURE_2D,e.TEXTURE_MAG_FILTER,u),e.texParameteri(e.TEXTURE_2D,e.TEXTURE_WRAP_S,e.CLAMP_TO_EDGE),e.texParameteri(e.TEXTURE_2D,e.TEXTURE_WRAP_T,e.CLAMP_TO_EDGE),e.texImage2D(e.TEXTURE_2D,0,o,i,t,0,n,a,null);let v=e.createFramebuffer();return e.bindFramebuffer(e.FRAMEBUFFER,v),e.framebufferTexture2D(e.FRAMEBUFFER,e.COLOR_ATTACHMENT0,e.TEXTURE_2D,s,0),e.viewport(0,0,i,t),e.clear(e.COLOR_BUFFER_BIT),{texture:s,fbo:v,texId:r}},X=function(r,i,t,o,n,a,u){let s=I(r,i,t,o,n,a,u),v=I(r+1,i,t,o,n,a,u);return{get read(){return s},get write(){return v},swap(){let D=s;s=v,v=D}}},j=function(){pe(),me(),f.PAUSED||de(.016),ge(null),requestAnimationFrame(j)},me=function(){V.length>0&&he(V.pop());for(let r=0;r<c.length;r++){const i=c[r];i.moved&&(H(i.x,i.y,i.dx,i.dy,i.color),i.moved=!1)}if(f.COLORFUL&&q+100<Date.now()){q=Date.now();for(let r=0;r<c.length;r++){const i=c[r];i.color=U()}}},de=function(r){e.disable(e.BLEND),e.viewport(0,0,d,g),G.bind(),e.uniform2f(G.uniforms.texelSize,1/d,1/g),e.uniform1i(G.uniforms.uVelocity,l.read.texId),T(B.fbo),F.bind(),e.uniform2f(F.uniforms.texelSize,1/d,1/g),e.uniform1i(F.uniforms.uVelocity,l.read.texId),e.uniform1i(F.uniforms.uCurl,B.texId),e.uniform1f(F.uniforms.curl,f.CURL),e.uniform1f(F.uniforms.dt,r),T(l.write.fbo),l.swap(),O.bind(),e.uniform2f(O.uniforms.texelSize,1/d,1/g),e.uniform1i(O.uniforms.uVelocity,l.read.texId),T(C.fbo),N.bind();let i=x.read.texId;e.activeTexture(e.TEXTURE0+i),e.bindTexture(e.TEXTURE_2D,x.read.texture),e.uniform1i(N.uniforms.uTexture,i),e.uniform1f(N.uniforms.value,f.PRESSURE_DISSIPATION),T(x.write.fbo),x.swap(),L.bind(),e.uniform2f(L.uniforms.texelSize,1/d,1/g),e.uniform1i(L.uniforms.uDivergence,C.texId),i=x.read.texId,e.uniform1i(L.uniforms.uPressure,i),e.activeTexture(e.TEXTURE0+i);for(let t=0;t<f.PRESSURE_ITERATIONS;t++)e.bindTexture(e.TEXTURE_2D,x.read.texture),T(x.write.fbo),x.swap();w.bind(),e.uniform2f(w.uniforms.texelSize,1/d,1/g),e.uniform1i(w.uniforms.uPressure,x.read.texId),e.uniform1i(w.uniforms.uVelocity,l.read.texId),T(l.write.fbo),l.swap(),R.bind(),e.uniform2f(R.uniforms.texelSize,1/d,1/g),E.supportLinearFiltering||e.uniform2f(R.uniforms.dyeTexelSize,1/d,1/g),e.uniform1i(R.uniforms.uVelocity,l.read.texId),e.uniform1i(R.uniforms.uSource,l.read.texId),e.uniform1f(R.uniforms.dt,r),e.uniform1f(R.uniforms.dissipation,f.VELOCITY_DISSIPATION),T(l.write.fbo),l.swap(),e.viewport(0,0,_,b),E.supportLinearFiltering||e.uniform2f(R.uniforms.dyeTexelSize,1/_,1/b),e.uniform1i(R.uniforms.uVelocity,l.read.texId),e.uniform1i(R.uniforms.uSource,S.read.texId),e.uniform1f(R.uniforms.dissipation,f.DENSITY_DISSIPATION),T(S.write.fbo),S.swap()},ge=function(r){r==null||!f.TRANSPARENT?(e.blendFunc(e.ONE,e.ONE_MINUS_SRC_ALPHA),e.enable(e.BLEND)):e.disable(e.BLEND);let i=r==null?e.drawingBufferWidth:_,t=r==null?e.drawingBufferHeight:b;if(e.viewport(0,0,i,t),!f.TRANSPARENT){Y.bind();let o=f.BACK_COLOR;e.uniform4f(Y.uniforms.color,o.r/255,o.g/255,o.b/255,1),T(r)}r==null&&f.TRANSPARENT&&le.bind(),f.SHADING?(M.bind(),e.uniform2f(M.uniforms.texelSize,1/i,1/t),e.uniform1i(M.uniforms.uTexture,S.read.texId)):(W.bind(),e.uniform1i(W.uniforms.uTexture,S.read.texId)),T(r)},H=function(r,i,t,o,n){e.viewport(0,0,d,g),y.bind(),e.uniform1i(y.uniforms.uTarget,l.read.texId),e.uniform1f(y.uniforms.aspectRatio,canvas.width/canvas.height),e.uniform2f(y.uniforms.point,r/canvas.width,1-i/canvas.height),e.uniform3f(y.uniforms.color,t,-o,1),e.uniform1f(y.uniforms.radius,f.SPLAT_RADIUS/100),T(l.write.fbo),l.swap(),e.viewport(0,0,_,b),e.uniform1i(y.uniforms.uTarget,S.read.texId),e.uniform3f(y.uniforms.color,n.r,n.g,n.b),T(S.write.fbo),S.swap()},he=function(r,i=!1){for(let u=0;u<r;u++){const s=U();s.r*=10,s.g*=10,s.b*=10;var t=canvas.width*Math.random(),o=canvas.height*Math.random(),n=1e3*(Math.random()-.5),a=1e3*(Math.random()-.5);i&&(t=canvas.width/2,o=canvas.height/2,n=1e3*(Math.random()-.5),a=1e3*(Math.random()-.5)),H(t,o,n,a,s)}},pe=function(){(canvas.width!=canvas.clientWidth||canvas.height!=canvas.clientHeight)&&(canvas.width=canvas.clientWidth,canvas.height=canvas.clientHeight,k())},U=function(){let r=Te(Math.random(),1,1);return r.r*=.15,r.g*=.15,r.b*=.15,r;return r},Ee=function(r,i){return r=Math.ceil(r),i=Math.floor(i),Math.floor(Math.random()*(i-r+1))+r},Te=function(r,i,t){let o,n,a,u,s,v,D,P;switch(u=Math.floor(r*6),s=r*6-u,v=t*(1-i),D=t*(1-s*i),P=t*(1-(1-s)*i),u%6){case 0:o=t,n=P,a=v;break;case 1:o=D,n=t,a=v;break;case 2:o=v,n=t,a=P;break;case 3:o=v,n=D,a=t;break;case 4:o=P,n=v,a=t;break;case 5:o=t,n=v,a=D;break}return{r:o,g:n,b:a}};canvas.width=canvas.clientWidth,canvas.height=canvas.clientHeight;let f={SIM_RESOLUTION:128,DYE_RESOLUTION:512,DENSITY_DISSIPATION:.99,VELOCITY_DISSIPATION:.98,PRESSURE_DISSIPATION:.8,PRESSURE_ITERATIONS:20,CURL:20,SPLAT_RADIUS:.8,SHADING:!0,COLORFUL:!0,PAUSED:!1,BACK_COLOR:{r:0,g:0,b:0},TRANSPARENT:!0},c=[],V=[];c.push(new z);const{gl:e,ext:E}=J(canvas);Z()&&(f.DYE_RESOLUTION=1024,f.SHADING=!1),E.supportLinearFiltering||(f.SHADING=!1);class h{constructor(i,t){if(this.uniforms={},this.program=e.createProgram(),e.attachShader(this.program,i),e.attachShader(this.program,t),e.linkProgram(this.program),!e.getProgramParameter(this.program,e.LINK_STATUS))throw e.getProgramInfoLog(this.program);const o=e.getProgramParameter(this.program,e.ACTIVE_UNIFORMS);for(let n=0;n<o;n++){const a=e.getActiveUniform(this.program,n).name;this.uniforms[a]=e.getUniformLocation(this.program,a)}}bind(){e.useProgram(this.program)}}const p=m(e.VERTEX_SHADER,`
+    precision highp float;
+
+    attribute vec2 aPosition;
+    varying vec2 vUv;
+    varying vec2 vL;
+    varying vec2 vR;
+    varying vec2 vT;
+    varying vec2 vB;
+    uniform vec2 texelSize;
+
+    void main () {
+        vUv = aPosition * 0.5 + 0.5;
+        vL = vUv - vec2(texelSize.x, 0.0);
+        vR = vUv + vec2(texelSize.x, 0.0);
+        vT = vUv + vec2(0.0, texelSize.y);
+        vB = vUv - vec2(0.0, texelSize.y);
+        gl_Position = vec4(aPosition, 0.0, 1.0);
+    }
+`),$=m(e.FRAGMENT_SHADER,`
+    precision mediump float;
+    precision mediump sampler2D;
+
+    varying highp vec2 vUv;
+    uniform sampler2D uTexture;
+    uniform float value;
+
+    void main () {
+        gl_FragColor = value * texture2D(uTexture, vUv);
+    }
+`),ee=m(e.FRAGMENT_SHADER,`
+    precision mediump float;
+
+    uniform vec4 color;
+
+    void main () {
+        gl_FragColor = color;
+    }
+`),re=m(e.FRAGMENT_SHADER,`
+    precision highp float;
+    precision highp sampler2D;
+
+    varying vec2 vUv;
+    uniform sampler2D uTexture;
+    uniform float aspectRatio;
+
+    #define SCALE 25.0
+
+    void main () {
+        vec2 uv = floor(vUv * SCALE * vec2(aspectRatio, 1.0));
+        float v = mod(uv.x + uv.y, 2.0);
+        v = v * 0.1 + 0.8;
+        gl_FragColor = vec4(vec3(v), 1.0);
+    }
+`),te=m(e.FRAGMENT_SHADER,`
+    precision highp float;
+    precision highp sampler2D;
+
+    varying vec2 vUv;
+    uniform sampler2D uTexture;
+
+    void main () {
+        vec3 C = texture2D(uTexture, vUv).rgb;
+        float a = max(C.r, max(C.g, C.b));
+        gl_FragColor = vec4(C, a);
+    }
+`),ie=m(e.FRAGMENT_SHADER,`
+    precision highp float;
+    precision highp sampler2D;
+
+    varying vec2 vUv;
+    varying vec2 vL;
+    varying vec2 vR;
+    varying vec2 vT;
+    varying vec2 vB;
+    uniform sampler2D uTexture;
+    uniform vec2 texelSize;
+
+    void main () {
+        vec3 L = texture2D(uTexture, vL).rgb;
+        vec3 R = texture2D(uTexture, vR).rgb;
+        vec3 T = texture2D(uTexture, vT).rgb;
+        vec3 B = texture2D(uTexture, vB).rgb;
+        vec3 C = texture2D(uTexture, vUv).rgb;
+
+        float dx = length(R) - length(L);
+        float dy = length(T) - length(B);
+
+        vec3 n = normalize(vec3(dx, dy, length(texelSize)));
+        vec3 l = vec3(0.0, 0.0, 1.0);
+
+        float diffuse = clamp(dot(n, l) + 0.7, 0.7, 1.0);
+        C.rgb *= diffuse;
+
+        float a = max(C.r, max(C.g, C.b));
+        gl_FragColor = vec4(C, a);
+    }
+`),oe=m(e.FRAGMENT_SHADER,`
+    precision highp float;
+    precision highp sampler2D;
+
+    varying vec2 vUv;
+    uniform sampler2D uTarget;
+    uniform float aspectRatio;
+    uniform vec3 color;
+    uniform vec2 point;
+    uniform float radius;
+
+    void main () {
+        vec2 p = vUv - point.xy;
+        p.x *= aspectRatio;
+        vec3 splat = exp(-dot(p, p) / radius) * color;
+        vec3 base = texture2D(uTarget, vUv).xyz;
+        gl_FragColor = vec4(base + splat, 1.0);
+    }
+`),ne=m(e.FRAGMENT_SHADER,`
+    precision highp float;
+    precision highp sampler2D;
+
+    varying vec2 vUv;
+    uniform sampler2D uVelocity;
+    uniform sampler2D uSource;
+    uniform vec2 texelSize;
+    uniform vec2 dyeTexelSize;
+    uniform float dt;
+    uniform float dissipation;
+
+    vec4 bilerp (sampler2D sam, vec2 uv, vec2 tsize) {
+        vec2 st = uv / tsize - 0.5;
+
+        vec2 iuv = floor(st);
+        vec2 fuv = fract(st);
+
+        vec4 a = texture2D(sam, (iuv + vec2(0.5, 0.5)) * tsize);
+        vec4 b = texture2D(sam, (iuv + vec2(1.5, 0.5)) * tsize);
+        vec4 c = texture2D(sam, (iuv + vec2(0.5, 1.5)) * tsize);
+        vec4 d = texture2D(sam, (iuv + vec2(1.5, 1.5)) * tsize);
+
+        return mix(mix(a, b, fuv.x), mix(c, d, fuv.x), fuv.y);
+    }
+
+    void main () {
+        vec2 coord = vUv - dt * bilerp(uVelocity, vUv, texelSize).xy * texelSize;
+        gl_FragColor = dissipation * bilerp(uSource, coord, dyeTexelSize);
+        gl_FragColor.a = 1.0;
+    }
+`),ae=m(e.FRAGMENT_SHADER,`
+    precision highp float;
+    precision highp sampler2D;
+
+    varying vec2 vUv;
+    uniform sampler2D uVelocity;
+    uniform sampler2D uSource;
+    uniform vec2 texelSize;
+    uniform float dt;
+    uniform float dissipation;
+
+    void main () {
+        vec2 coord = vUv - dt * texture2D(uVelocity, vUv).xy * texelSize;
+        gl_FragColor = dissipation * texture2D(uSource, coord);
+        gl_FragColor.a = 1.0;
+    }
+`),ue=m(e.FRAGMENT_SHADER,`
+    precision mediump float;
+    precision mediump sampler2D;
+
+    varying highp vec2 vUv;
+    varying highp vec2 vL;
+    varying highp vec2 vR;
+    varying highp vec2 vT;
+    varying highp vec2 vB;
+    uniform sampler2D uVelocity;
+
+    void main () {
+        float L = texture2D(uVelocity, vL).x;
+        float R = texture2D(uVelocity, vR).x;
+        float T = texture2D(uVelocity, vT).y;
+        float B = texture2D(uVelocity, vB).y;
+
+        vec2 C = texture2D(uVelocity, vUv).xy;
+        if (vL.x < 0.0) { L = -C.x; }
+        if (vR.x > 1.0) { R = -C.x; }
+        if (vT.y > 1.0) { T = -C.y; }
+        if (vB.y < 0.0) { B = -C.y; }
+
+        float div = 0.5 * (R - L + T - B);
+        gl_FragColor = vec4(div, 0.0, 0.0, 1.0);
+    }
+`),fe=m(e.FRAGMENT_SHADER,`
+    precision mediump float;
+    precision mediump sampler2D;
+
+    varying highp vec2 vUv;
+    varying highp vec2 vL;
+    varying highp vec2 vR;
+    varying highp vec2 vT;
+    varying highp vec2 vB;
+    uniform sampler2D uVelocity;
+
+    void main () {
+        float L = texture2D(uVelocity, vL).y;
+        float R = texture2D(uVelocity, vR).y;
+        float T = texture2D(uVelocity, vT).x;
+        float B = texture2D(uVelocity, vB).x;
+        float vorticity = R - L - T + B;
+        gl_FragColor = vec4(0.5 * vorticity, 0.0, 0.0, 1.0);
+    }
+`),se=m(e.FRAGMENT_SHADER,`
+    precision highp float;
+    precision highp sampler2D;
+
+    varying vec2 vUv;
+    varying vec2 vL;
+    varying vec2 vR;
+    varying vec2 vT;
+    varying vec2 vB;
+    uniform sampler2D uVelocity;
+    uniform sampler2D uCurl;
+    uniform float curl;
+    uniform float dt;
+
+    void main () {
+        float L = texture2D(uCurl, vL).x;
+        float R = texture2D(uCurl, vR).x;
+        float T = texture2D(uCurl, vT).x;
+        float B = texture2D(uCurl, vB).x;
+        float C = texture2D(uCurl, vUv).x;
+
+        vec2 force = 0.5 * vec2(abs(T) - abs(B), abs(R) - abs(L));
+        force /= length(force) + 0.0001;
+        force *= curl * C;
+        force.y *= -1.0;
+
+        vec2 vel = texture2D(uVelocity, vUv).xy;
+        gl_FragColor = vec4(vel + force * dt, 0.0, 1.0);
+    }
+`),ve=m(e.FRAGMENT_SHADER,`
+    precision mediump float;
+    precision mediump sampler2D;
+
+    varying highp vec2 vUv;
+    varying highp vec2 vL;
+    varying highp vec2 vR;
+    varying highp vec2 vT;
+    varying highp vec2 vB;
+    uniform sampler2D uPressure;
+    uniform sampler2D uDivergence;
+
+    vec2 boundary (vec2 uv) {
+        return uv;
+        // uncomment if you use wrap or repeat texture mode
+        // uv = min(max(uv, 0.0), 1.0);
+        // return uv;
+    }
+
+    void main () {
+        float L = texture2D(uPressure, boundary(vL)).x;
+        float R = texture2D(uPressure, boundary(vR)).x;
+        float T = texture2D(uPressure, boundary(vT)).x;
+        float B = texture2D(uPressure, boundary(vB)).x;
+        float C = texture2D(uPressure, vUv).x;
+        float divergence = texture2D(uDivergence, vUv).x;
+        float pressure = (L + R + B + T - divergence) * 0.25;
+        gl_FragColor = vec4(pressure, 0.0, 0.0, 1.0);
+    }
+`),ce=m(e.FRAGMENT_SHADER,`
+    precision mediump float;
+    precision mediump sampler2D;
+
+    varying highp vec2 vUv;
+    varying highp vec2 vL;
+    varying highp vec2 vR;
+    varying highp vec2 vT;
+    varying highp vec2 vB;
+    uniform sampler2D uPressure;
+    uniform sampler2D uVelocity;
+
+    vec2 boundary (vec2 uv) {
+        return uv;
+        // uv = min(max(uv, 0.0), 1.0);
+        // return uv;
+    }
+
+    void main () {
+        float L = texture2D(uPressure, boundary(vL)).x;
+        float R = texture2D(uPressure, boundary(vR)).x;
+        float T = texture2D(uPressure, boundary(vT)).x;
+        float B = texture2D(uPressure, boundary(vB)).x;
+        vec2 velocity = texture2D(uVelocity, vUv).xy;
+        velocity.xy -= vec2(R - L, T - B);
+        gl_FragColor = vec4(velocity, 0.0, 1.0);
+    }
+`),T=(e.bindBuffer(e.ARRAY_BUFFER,e.createBuffer()),e.bufferData(e.ARRAY_BUFFER,new Float32Array([-1,-1,-1,1,1,1,1,-1]),e.STATIC_DRAW),e.bindBuffer(e.ELEMENT_ARRAY_BUFFER,e.createBuffer()),e.bufferData(e.ELEMENT_ARRAY_BUFFER,new Uint16Array([0,1,2,0,2,3]),e.STATIC_DRAW),e.vertexAttribPointer(0,2,e.FLOAT,!1,0,0),e.enableVertexAttribArray(0),r=>{e.bindFramebuffer(e.FRAMEBUFFER,r),e.drawElements(e.TRIANGLES,6,e.UNSIGNED_SHORT,0)});let d,g,_,b,S,l,C,B,x;const N=new h(p,$),Y=new h(p,ee),le=new h(p,re),W=new h(p,te),M=new h(p,ie),y=new h(p,oe),R=new h(p,E.supportLinearFiltering?ae:ne),O=new h(p,ue),G=new h(p,fe),F=new h(p,se),L=new h(p,ve),w=new h(p,ce);k();let q=Date.now();j();var my_dx=0,my_dy=0,my_color=U();canvas.addEventListener("mousemove",r=>{H(r.offsetX,r.offsetY,(r.offsetX-my_dx)*5,(r.offsetY-my_dy)*5,my_color),my_dx=r.offsetX,my_dy=r.offsetY}),setInterval(function(){my_color=U()},700),canvas.addEventListener("touchmove",r=>{r.preventDefault();const i=r.targetTouches;for(let t=0;t<i.length;t++){let o=c[t];o.moved=o.down,o.dx=(i[t].pageX-o.x)*8,o.dy=(i[t].pageY-o.y)*8,o.x=i[t].pageX,o.y=i[t].pageY}},!1),canvas.addEventListener("touchstart",r=>{r.preventDefault();const i=r.targetTouches;for(let t=0;t<i.length;t++)t>=c.length&&c.push(new z),c[t].id=i[t].identifier,c[t].down=!0,c[t].x=i[t].pageX,c[t].y=i[t].pageY,c[t].color=U()}),window.addEventListener("mouseup",()=>{c[0].down=!1}),window.addEventListener("touchend",r=>{const i=r.changedTouches;for(let t=0;t<i.length;t++)for(let o=0;o<c.length;o++)i[t].identifier==c[o].id&&(c[o].down=!1)}),window.addEventListener("keydown",r=>{r.key==="p"&&(f.PAUSED=!f.PAUSED)})}
+      } else {
+       "use strict";const canvas=document.getElementById("pretty-bg");if(canvas){let z=function(){this.id=-1,this.x=0,this.y=0,this.dx=0,this.dy=0,this.down=!1,this.moved=!1,this.color=[30,0,300]},J=function(r){const i={alpha:!0,depth:!1,stencil:!1,antialias:!1,preserveDrawingBuffer:!1};let t=r.getContext("webgl2",i);const o=!!t;o||(t=r.getContext("webgl",i)||r.getContext("experimental-webgl",i));let n,a;o?(t.getExtension("EXT_color_buffer_float"),a=t.getExtension("OES_texture_float_linear")):(n=t.getExtension("OES_texture_half_float"),a=t.getExtension("OES_texture_half_float_linear")),t.clearColor(0,0,0,1);const u=o?t.HALF_FLOAT:n.HALF_FLOAT_OES;let s,v,D;return o?(s=A(t,t.RGBA16F,t.RGBA,u),v=A(t,t.RG16F,t.RG,u),D=A(t,t.R16F,t.RED,u)):(s=A(t,t.RGBA,t.RGBA,u),v=A(t,t.RGBA,t.RGBA,u),D=A(t,t.RGBA,t.RGBA,u)),{gl:t,ext:{formatRGBA:s,formatRG:v,formatR:D,halfFloatTexType:u,supportLinearFiltering:a}}},A=function(r,i,t,o){if(!Q(r,i,t,o))switch(i){case r.R16F:return A(r,r.RG16F,r.RG,o);case r.RG16F:return A(r,r.RGBA16F,r.RGBA,o);default:return null}return{internalFormat:i,format:t}},Q=function(r,i,t,o){let n=r.createTexture();r.bindTexture(r.TEXTURE_2D,n),r.texParameteri(r.TEXTURE_2D,r.TEXTURE_MIN_FILTER,r.NEAREST),r.texParameteri(r.TEXTURE_2D,r.TEXTURE_MAG_FILTER,r.NEAREST),r.texParameteri(r.TEXTURE_2D,r.TEXTURE_WRAP_S,r.CLAMP_TO_EDGE),r.texParameteri(r.TEXTURE_2D,r.TEXTURE_WRAP_T,r.CLAMP_TO_EDGE),r.texImage2D(r.TEXTURE_2D,0,i,4,4,0,t,o,null);let a=r.createFramebuffer();return r.bindFramebuffer(r.FRAMEBUFFER,a),r.framebufferTexture2D(r.FRAMEBUFFER,r.COLOR_ATTACHMENT0,r.TEXTURE_2D,n,0),r.checkFramebufferStatus(r.FRAMEBUFFER)==r.FRAMEBUFFER_COMPLETE},Re=function(r){return Math.min(Math.max(r,0),1)},Z=function(){return/Mobi|Android/i.test(navigator.userAgent)},m=function(r,i){const t=e.createShader(r);if(e.shaderSource(t,i),e.compileShader(t),!e.getShaderParameter(t,e.COMPILE_STATUS))throw e.getShaderInfoLog(t);return t},k=function(){let r=K(f.SIM_RESOLUTION),i=K(f.DYE_RESOLUTION);d=r.width,g=r.height,_=i.width,b=i.height;const t=E.halfFloatTexType,o=E.formatRGBA,n=E.formatRG,a=E.formatR;S=X(2,_,b,o.internalFormat,o.format,t,E.supportLinearFiltering?e.LINEAR:e.NEAREST),l=X(0,d,g,n.internalFormat,n.format,t,E.supportLinearFiltering?e.LINEAR:e.NEAREST),C=I(4,d,g,a.internalFormat,a.format,t,e.NEAREST),B=I(5,d,g,a.internalFormat,a.format,t,e.NEAREST),x=X(6,d,g,a.internalFormat,a.format,t,e.NEAREST)},K=function(r){let i=e.drawingBufferWidth/e.drawingBufferHeight;i<1&&(i=1/i);let t=Math.round(r*i),o=Math.round(r);return e.drawingBufferWidth>e.drawingBufferHeight?{width:t,height:o}:{width:o,height:t}},I=function(r,i,t,o,n,a,u){e.activeTexture(e.TEXTURE0+r);let s=e.createTexture();e.bindTexture(e.TEXTURE_2D,s),e.texParameteri(e.TEXTURE_2D,e.TEXTURE_MIN_FILTER,u),e.texParameteri(e.TEXTURE_2D,e.TEXTURE_MAG_FILTER,u),e.texParameteri(e.TEXTURE_2D,e.TEXTURE_WRAP_S,e.CLAMP_TO_EDGE),e.texParameteri(e.TEXTURE_2D,e.TEXTURE_WRAP_T,e.CLAMP_TO_EDGE),e.texImage2D(e.TEXTURE_2D,0,o,i,t,0,n,a,null);let v=e.createFramebuffer();return e.bindFramebuffer(e.FRAMEBUFFER,v),e.framebufferTexture2D(e.FRAMEBUFFER,e.COLOR_ATTACHMENT0,e.TEXTURE_2D,s,0),e.viewport(0,0,i,t),e.clear(e.COLOR_BUFFER_BIT),{texture:s,fbo:v,texId:r}},X=function(r,i,t,o,n,a,u){let s=I(r,i,t,o,n,a,u),v=I(r+1,i,t,o,n,a,u);return{get read(){return s},get write(){return v},swap(){let D=s;s=v,v=D}}},j=function(){pe(),me(),f.PAUSED||de(.016),ge(null),requestAnimationFrame(j)},me=function(){V.length>0&&he(V.pop());for(let r=0;r<c.length;r++){const i=c[r];i.moved&&(H(i.x,i.y,i.dx,i.dy,i.color),i.moved=!1)}if(f.COLORFUL&&q+100<Date.now()){q=Date.now();for(let r=0;r<c.length;r++){const i=c[r];i.color=U()}}},de=function(r){e.disable(e.BLEND),e.viewport(0,0,d,g),G.bind(),e.uniform2f(G.uniforms.texelSize,1/d,1/g),e.uniform1i(G.uniforms.uVelocity,l.read.texId),T(B.fbo),F.bind(),e.uniform2f(F.uniforms.texelSize,1/d,1/g),e.uniform1i(F.uniforms.uVelocity,l.read.texId),e.uniform1i(F.uniforms.uCurl,B.texId),e.uniform1f(F.uniforms.curl,f.CURL),e.uniform1f(F.uniforms.dt,r),T(l.write.fbo),l.swap(),O.bind(),e.uniform2f(O.uniforms.texelSize,1/d,1/g),e.uniform1i(O.uniforms.uVelocity,l.read.texId),T(C.fbo),N.bind();let i=x.read.texId;e.activeTexture(e.TEXTURE0+i),e.bindTexture(e.TEXTURE_2D,x.read.texture),e.uniform1i(N.uniforms.uTexture,i),e.uniform1f(N.uniforms.value,f.PRESSURE_DISSIPATION),T(x.write.fbo),x.swap(),L.bind(),e.uniform2f(L.uniforms.texelSize,1/d,1/g),e.uniform1i(L.uniforms.uDivergence,C.texId),i=x.read.texId,e.uniform1i(L.uniforms.uPressure,i),e.activeTexture(e.TEXTURE0+i);for(let t=0;t<f.PRESSURE_ITERATIONS;t++)e.bindTexture(e.TEXTURE_2D,x.read.texture),T(x.write.fbo),x.swap();w.bind(),e.uniform2f(w.uniforms.texelSize,1/d,1/g),e.uniform1i(w.uniforms.uPressure,x.read.texId),e.uniform1i(w.uniforms.uVelocity,l.read.texId),T(l.write.fbo),l.swap(),R.bind(),e.uniform2f(R.uniforms.texelSize,1/d,1/g),E.supportLinearFiltering||e.uniform2f(R.uniforms.dyeTexelSize,1/d,1/g),e.uniform1i(R.uniforms.uVelocity,l.read.texId),e.uniform1i(R.uniforms.uSource,l.read.texId),e.uniform1f(R.uniforms.dt,r),e.uniform1f(R.uniforms.dissipation,f.VELOCITY_DISSIPATION),T(l.write.fbo),l.swap(),e.viewport(0,0,_,b),E.supportLinearFiltering||e.uniform2f(R.uniforms.dyeTexelSize,1/_,1/b),e.uniform1i(R.uniforms.uVelocity,l.read.texId),e.uniform1i(R.uniforms.uSource,S.read.texId),e.uniform1f(R.uniforms.dissipation,f.DENSITY_DISSIPATION),T(S.write.fbo),S.swap()},ge=function(r){r==null||!f.TRANSPARENT?(e.blendFunc(e.ONE,e.ONE_MINUS_SRC_ALPHA),e.enable(e.BLEND)):e.disable(e.BLEND);let i=r==null?e.drawingBufferWidth:_,t=r==null?e.drawingBufferHeight:b;if(e.viewport(0,0,i,t),!f.TRANSPARENT){Y.bind();let o=f.BACK_COLOR;e.uniform4f(Y.uniforms.color,o.r/255,o.g/255,o.b/255,1),T(r)}r==null&&f.TRANSPARENT&&le.bind(),f.SHADING?(M.bind(),e.uniform2f(M.uniforms.texelSize,1/i,1/t),e.uniform1i(M.uniforms.uTexture,S.read.texId)):(W.bind(),e.uniform1i(W.uniforms.uTexture,S.read.texId)),T(r)},H=function(r,i,t,o,n){e.viewport(0,0,d,g),y.bind(),e.uniform1i(y.uniforms.uTarget,l.read.texId),e.uniform1f(y.uniforms.aspectRatio,canvas.width/canvas.height),e.uniform2f(y.uniforms.point,r/canvas.width,1-i/canvas.height),e.uniform3f(y.uniforms.color,t,-o,1),e.uniform1f(y.uniforms.radius,f.SPLAT_RADIUS/100),T(l.write.fbo),l.swap(),e.viewport(0,0,_,b),e.uniform1i(y.uniforms.uTarget,S.read.texId),e.uniform3f(y.uniforms.color,n.r,n.g,n.b),T(S.write.fbo),S.swap()},he=function(r,i=!1){for(let u=0;u<r;u++){const s=U();s.r*=10,s.g*=10,s.b*=10;var t=canvas.width*Math.random(),o=canvas.height*Math.random(),n=1e3*(Math.random()-.5),a=1e3*(Math.random()-.5);i&&(t=canvas.width/2,o=canvas.height/2,n=1e3*(Math.random()-.5),a=1e3*(Math.random()-.5)),H(t,o,n,a,s)}},pe=function(){(canvas.width!=canvas.clientWidth||canvas.height!=canvas.clientHeight)&&(canvas.width=canvas.clientWidth,canvas.height=canvas.clientHeight,k())},U=function(){let r=Te(Math.random(),1,1);return r.r*=.15,r.g*=.15,r.b*=.15,r;return r},Ee=function(r,i){return r=Math.ceil(r),i=Math.floor(i),Math.floor(Math.random()*(i-r+1))+r},Te=function(r,i,t){let o,n,a,u,s,v,D,P;switch(u=Math.floor(r*6),s=r*6-u,v=t*(1-i),D=t*(1-s*i),P=t*(1-(1-s)*i),u%6){case 0:o=t,n=P,a=v;break;case 1:o=D,n=t,a=v;break;case 2:o=v,n=t,a=P;break;case 3:o=v,n=D,a=t;break;case 4:o=P,n=v,a=t;break;case 5:o=t,n=v,a=D;break}return{r:o,g:n,b:a}};canvas.width=canvas.clientWidth,canvas.height=canvas.clientHeight;let f={SIM_RESOLUTION:128,DYE_RESOLUTION:512,DENSITY_DISSIPATION:.99,VELOCITY_DISSIPATION:.98,PRESSURE_DISSIPATION:.8,PRESSURE_ITERATIONS:20,CURL:20,SPLAT_RADIUS:.8,SHADING:!0,COLORFUL:!0,PAUSED:!1,BACK_COLOR:{r:0,g:0,b:0},TRANSPARENT:!0},c=[],V=[];c.push(new z);const{gl:e,ext:E}=J(canvas);Z()&&(f.DYE_RESOLUTION=1024,f.SHADING=!0),E.supportLinearFiltering||(f.SHADING=!1);class h{constructor(i,t){if(this.uniforms={},this.program=e.createProgram(),e.attachShader(this.program,i),e.attachShader(this.program,t),e.linkProgram(this.program),!e.getProgramParameter(this.program,e.LINK_STATUS))throw e.getProgramInfoLog(this.program);const o=e.getProgramParameter(this.program,e.ACTIVE_UNIFORMS);for(let n=0;n<o;n++){const a=e.getActiveUniform(this.program,n).name;this.uniforms[a]=e.getUniformLocation(this.program,a)}}bind(){e.useProgram(this.program)}}const p=m(e.VERTEX_SHADER,`
+    precision highp float;
+
+    attribute vec2 aPosition;
+    varying vec2 vUv;
+    varying vec2 vL;
+    varying vec2 vR;
+    varying vec2 vT;
+    varying vec2 vB;
+    uniform vec2 texelSize;
+
+    void main () {
+        vUv = aPosition * 0.5 + 0.5;
+        vL = vUv - vec2(texelSize.x, 0.0);
+        vR = vUv + vec2(texelSize.x, 0.0);
+        vT = vUv + vec2(0.0, texelSize.y);
+        vB = vUv - vec2(0.0, texelSize.y);
+        gl_Position = vec4(aPosition, 0.0, 1.0);
+    }
+`),$=m(e.FRAGMENT_SHADER,`
+    precision mediump float;
+    precision mediump sampler2D;
+
+    varying highp vec2 vUv;
+    uniform sampler2D uTexture;
+    uniform float value;
+
+    void main () {
+        gl_FragColor = value * texture2D(uTexture, vUv);
+    }
+`),ee=m(e.FRAGMENT_SHADER,`
+    precision mediump float;
+
+    uniform vec4 color;
+
+    void main () {
+        gl_FragColor = color;
+    }
+`),re=m(e.FRAGMENT_SHADER,`
+    precision highp float;
+    precision highp sampler2D;
+
+    varying vec2 vUv;
+    uniform sampler2D uTexture;
+    uniform float aspectRatio;
+
+    #define SCALE 25.0
+
+    void main () {
+        vec2 uv = floor(vUv * SCALE * vec2(aspectRatio, 1.0));
+        float v = mod(uv.x + uv.y, 2.0);
+        v = v * 0.1 + 0.8;
+        gl_FragColor = vec4(vec3(v), 1.0);
+    }
+`),te=m(e.FRAGMENT_SHADER,`
+    precision highp float;
+    precision highp sampler2D;
+
+    varying vec2 vUv;
+    uniform sampler2D uTexture;
+
+    void main () {
+        vec3 C = texture2D(uTexture, vUv).rgb;
+        float a = max(C.r, max(C.g, C.b));
+        gl_FragColor = vec4(C, a);
+    }
+`),ie=m(e.FRAGMENT_SHADER,`
+    precision highp float;
+    precision highp sampler2D;
+
+    varying vec2 vUv;
+    varying vec2 vL;
+    varying vec2 vR;
+    varying vec2 vT;
+    varying vec2 vB;
+    uniform sampler2D uTexture;
+    uniform vec2 texelSize;
+
+    void main () {
+        vec3 L = texture2D(uTexture, vL).rgb;
+        vec3 R = texture2D(uTexture, vR).rgb;
+        vec3 T = texture2D(uTexture, vT).rgb;
+        vec3 B = texture2D(uTexture, vB).rgb;
+        vec3 C = texture2D(uTexture, vUv).rgb;
+
+        float dx = length(R) - length(L);
+        float dy = length(T) - length(B);
+
+        vec3 n = normalize(vec3(dx, dy, length(texelSize)));
+        vec3 l = vec3(0.0, 0.0, 1.0);
+
+        float diffuse = clamp(dot(n, l) + 0.7, 0.7, 1.0);
+        C.rgb *= diffuse;
+
+        float a = max(C.r, max(C.g, C.b));
+        gl_FragColor = vec4(C, a);
+    }
+`),oe=m(e.FRAGMENT_SHADER,`
+    precision highp float;
+    precision highp sampler2D;
+
+    varying vec2 vUv;
+    uniform sampler2D uTarget;
+    uniform float aspectRatio;
+    uniform vec3 color;
+    uniform vec2 point;
+    uniform float radius;
+
+    void main () {
+        vec2 p = vUv - point.xy;
+        p.x *= aspectRatio;
+        vec3 splat = exp(-dot(p, p) / radius) * color;
+        vec3 base = texture2D(uTarget, vUv).xyz;
+        gl_FragColor = vec4(base + splat, 1.0);
+    }
+`),ne=m(e.FRAGMENT_SHADER,`
+    precision highp float;
+    precision highp sampler2D;
+
+    varying vec2 vUv;
+    uniform sampler2D uVelocity;
+    uniform sampler2D uSource;
+    uniform vec2 texelSize;
+    uniform vec2 dyeTexelSize;
+    uniform float dt;
+    uniform float dissipation;
+
+    vec4 bilerp (sampler2D sam, vec2 uv, vec2 tsize) {
+        vec2 st = uv / tsize - 0.5;
+
+        vec2 iuv = floor(st);
+        vec2 fuv = fract(st);
+
+        vec4 a = texture2D(sam, (iuv + vec2(0.5, 0.5)) * tsize);
+        vec4 b = texture2D(sam, (iuv + vec2(1.5, 0.5)) * tsize);
+        vec4 c = texture2D(sam, (iuv + vec2(0.5, 1.5)) * tsize);
+        vec4 d = texture2D(sam, (iuv + vec2(1.5, 1.5)) * tsize);
+
+        return mix(mix(a, b, fuv.x), mix(c, d, fuv.x), fuv.y);
+    }
+
+    void main () {
+        vec2 coord = vUv - dt * bilerp(uVelocity, vUv, texelSize).xy * texelSize;
+        gl_FragColor = dissipation * bilerp(uSource, coord, dyeTexelSize);
+        gl_FragColor.a = 1.0;
+    }
+`),ae=m(e.FRAGMENT_SHADER,`
+    precision highp float;
+    precision highp sampler2D;
+
+    varying vec2 vUv;
+    uniform sampler2D uVelocity;
+    uniform sampler2D uSource;
+    uniform vec2 texelSize;
+    uniform float dt;
+    uniform float dissipation;
+
+    void main () {
+        vec2 coord = vUv - dt * texture2D(uVelocity, vUv).xy * texelSize;
+        gl_FragColor = dissipation * texture2D(uSource, coord);
+        gl_FragColor.a = 1.0;
+    }
+`),ue=m(e.FRAGMENT_SHADER,`
+    precision mediump float;
+    precision mediump sampler2D;
+
+    varying highp vec2 vUv;
+    varying highp vec2 vL;
+    varying highp vec2 vR;
+    varying highp vec2 vT;
+    varying highp vec2 vB;
+    uniform sampler2D uVelocity;
+
+    void main () {
+        float L = texture2D(uVelocity, vL).x;
+        float R = texture2D(uVelocity, vR).x;
+        float T = texture2D(uVelocity, vT).y;
+        float B = texture2D(uVelocity, vB).y;
+
+        vec2 C = texture2D(uVelocity, vUv).xy;
+        if (vL.x < 0.0) { L = -C.x; }
+        if (vR.x > 1.0) { R = -C.x; }
+        if (vT.y > 1.0) { T = -C.y; }
+        if (vB.y < 0.0) { B = -C.y; }
+
+        float div = 0.5 * (R - L + T - B);
+        gl_FragColor = vec4(div, 0.0, 0.0, 1.0);
+    }
+`),fe=m(e.FRAGMENT_SHADER,`
+    precision mediump float;
+    precision mediump sampler2D;
+
+    varying highp vec2 vUv;
+    varying highp vec2 vL;
+    varying highp vec2 vR;
+    varying highp vec2 vT;
+    varying highp vec2 vB;
+    uniform sampler2D uVelocity;
+
+    void main () {
+        float L = texture2D(uVelocity, vL).y;
+        float R = texture2D(uVelocity, vR).y;
+        float T = texture2D(uVelocity, vT).x;
+        float B = texture2D(uVelocity, vB).x;
+        float vorticity = R - L - T + B;
+        gl_FragColor = vec4(0.5 * vorticity, 0.0, 0.0, 1.0);
+    }
+`),se=m(e.FRAGMENT_SHADER,`
+    precision highp float;
+    precision highp sampler2D;
+
+    varying vec2 vUv;
+    varying vec2 vL;
+    varying vec2 vR;
+    varying vec2 vT;
+    varying vec2 vB;
+    uniform sampler2D uVelocity;
+    uniform sampler2D uCurl;
+    uniform float curl;
+    uniform float dt;
+
+    void main () {
+        float L = texture2D(uCurl, vL).x;
+        float R = texture2D(uCurl, vR).x;
+        float T = texture2D(uCurl, vT).x;
+        float B = texture2D(uCurl, vB).x;
+        float C = texture2D(uCurl, vUv).x;
+
+        vec2 force = 0.5 * vec2(abs(T) - abs(B), abs(R) - abs(L));
+        force /= length(force) + 0.0001;
+        force *= curl * C;
+        force.y *= -1.0;
+
+        vec2 vel = texture2D(uVelocity, vUv).xy;
+        gl_FragColor = vec4(vel + force * dt, 0.0, 1.0);
+    }
+`),ve=m(e.FRAGMENT_SHADER,`
+    precision mediump float;
+    precision mediump sampler2D;
+
+    varying highp vec2 vUv;
+    varying highp vec2 vL;
+    varying highp vec2 vR;
+    varying highp vec2 vT;
+    varying highp vec2 vB;
+    uniform sampler2D uPressure;
+    uniform sampler2D uDivergence;
+
+    vec2 boundary (vec2 uv) {
+        return uv;
+        // uncomment if you use wrap or repeat texture mode
+        // uv = min(max(uv, 0.0), 1.0);
+        // return uv;
+    }
+
+    void main () {
+        float L = texture2D(uPressure, boundary(vL)).x;
+        float R = texture2D(uPressure, boundary(vR)).x;
+        float T = texture2D(uPressure, boundary(vT)).x;
+        float B = texture2D(uPressure, boundary(vB)).x;
+        float C = texture2D(uPressure, vUv).x;
+        float divergence = texture2D(uDivergence, vUv).x;
+        float pressure = (L + R + B + T - divergence) * 0.25;
+        gl_FragColor = vec4(pressure, 0.0, 0.0, 1.0);
+    }
+`),ce=m(e.FRAGMENT_SHADER,`
+    precision mediump float;
+    precision mediump sampler2D;
+
+    varying highp vec2 vUv;
+    varying highp vec2 vL;
+    varying highp vec2 vR;
+    varying highp vec2 vT;
+    varying highp vec2 vB;
+    uniform sampler2D uPressure;
+    uniform sampler2D uVelocity;
+
+    vec2 boundary (vec2 uv) {
+        return uv;
+        // uv = min(max(uv, 0.0), 1.0);
+        // return uv;
+    }
+
+    void main () {
+        float L = texture2D(uPressure, boundary(vL)).x;
+        float R = texture2D(uPressure, boundary(vR)).x;
+        float T = texture2D(uPressure, boundary(vT)).x;
+        float B = texture2D(uPressure, boundary(vB)).x;
+        vec2 velocity = texture2D(uVelocity, vUv).xy;
+        velocity.xy -= vec2(R - L, T - B);
+        gl_FragColor = vec4(velocity, 0.0, 1.0);
+    }
+`),T=(e.bindBuffer(e.ARRAY_BUFFER,e.createBuffer()),e.bufferData(e.ARRAY_BUFFER,new Float32Array([-1,-1,-1,1,1,1,1,-1]),e.STATIC_DRAW),e.bindBuffer(e.ELEMENT_ARRAY_BUFFER,e.createBuffer()),e.bufferData(e.ELEMENT_ARRAY_BUFFER,new Uint16Array([0,1,2,0,2,3]),e.STATIC_DRAW),e.vertexAttribPointer(0,2,e.FLOAT,!1,0,0),e.enableVertexAttribArray(0),r=>{e.bindFramebuffer(e.FRAMEBUFFER,r),e.drawElements(e.TRIANGLES,6,e.UNSIGNED_SHORT,0)});let d,g,_,b,S,l,C,B,x;const N=new h(p,$),Y=new h(p,ee),le=new h(p,re),W=new h(p,te),M=new h(p,ie),y=new h(p,oe),R=new h(p,E.supportLinearFiltering?ae:ne),O=new h(p,ue),G=new h(p,fe),F=new h(p,se),L=new h(p,ve),w=new h(p,ce);k();let q=Date.now();j();var my_dx=0,my_dy=0,my_color=U();canvas.addEventListener("mousemove",r=>{H(r.offsetX,r.offsetY,(r.offsetX-my_dx)*5,(r.offsetY-my_dy)*5,my_color),my_dx=r.offsetX,my_dy=r.offsetY}),setInterval(function(){my_color=U()},700),canvas.addEventListener("touchmove",r=>{r.preventDefault();const i=r.targetTouches;for(let t=0;t<i.length;t++){let o=c[t];o.moved=o.down,o.dx=(i[t].pageX-o.x)*8,o.dy=(i[t].pageY-o.y)*8,o.x=i[t].pageX,o.y=i[t].pageY}},!1),canvas.addEventListener("touchstart",r=>{r.preventDefault();const i=r.targetTouches;for(let t=0;t<i.length;t++)t>=c.length&&c.push(new z),c[t].id=i[t].identifier,c[t].down=!0,c[t].x=i[t].pageX,c[t].y=i[t].pageY,c[t].color=U()}),window.addEventListener("mouseup",()=>{c[0].down=!1}),window.addEventListener("touchend",r=>{const i=r.changedTouches;for(let t=0;t<i.length;t++)for(let o=0;o<c.length;o++)i[t].identifier==c[o].id&&(c[o].down=!1)}),window.addEventListener("keydown",r=>{r.key==="p"&&(f.PAUSED=!f.PAUSED)})}
+       }
+    </script>
+  </body>
+</html>
